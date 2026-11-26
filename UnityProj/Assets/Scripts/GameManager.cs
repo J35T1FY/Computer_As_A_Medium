@@ -11,6 +11,8 @@ public class GameManager : MonoBehaviour
     public GameObject tryHarderUI;
     public GameObject stopThatUI;
 
+    public SwitchScene switchSceneScript;
+
     private bool isGameOver = false;
     private bool isWarning = false;
     void Start()
@@ -54,6 +56,7 @@ public class GameManager : MonoBehaviour
         yield return new WaitForSeconds(3f);
         tryHarderUI.SetActive(false);
         gameOverUI.SetActive(true);
+        switchSceneScript.SwitchScenes();
 
     }
 }

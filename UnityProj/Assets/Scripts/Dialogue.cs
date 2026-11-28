@@ -8,9 +8,10 @@ public class Dialogue : MonoBehaviour
 
     public string[] dialogues =
     {
-        "Hello, Player!",
-        "Welcome to my village!",
-        "Be careful! There are enemies ahead!"
+        "Prince!",
+        "What are you doing out here?",
+        "Did your little brother get lost again?",
+        "Well, be sure to get the health packs, if you get hurt!"
     };
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -34,6 +35,7 @@ public class Dialogue : MonoBehaviour
     }
     IEnumerator ShowDialogue()
     {
+        
         for (int i = 0; i < dialogues.Length; i++)
         {
             dialogueText.text = dialogues[i];

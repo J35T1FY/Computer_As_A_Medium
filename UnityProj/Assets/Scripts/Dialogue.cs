@@ -11,7 +11,8 @@ public class Dialogue : MonoBehaviour
         "Prince!",
         "What are you doing out here?",
         "Did your little brother get lost again?",
-        "Well, be sure to get the health packs, if you get hurt!"
+        "Well, if you get hurt be sure you",
+        "get the GREEN CAPSULE health packs!"
     };
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created

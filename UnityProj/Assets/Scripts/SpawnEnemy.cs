@@ -20,7 +20,7 @@ public class SpawnEnemy : MonoBehaviour
     {
         
     }
-
+ 
     IEnumerator SpawnEnemyNow()
     {
         while(isSpawning == true)

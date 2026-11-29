@@ -6,6 +6,7 @@ TagManager:
   tags:
   - Sword
   - Bullet
+  - HealthPack
   layers:
   - Default
   - TransparentFX

@@ -20,6 +20,9 @@ public class HealPlayer : MonoBehaviour
     {
         if (other.CompareTag("Player"))
         {
+            PlayerHealth playerHealth =
+                other.GetComponentInParent<PlayerHealth>();
+
             if (playerHealth.health == 100)
             {
                 //does NOTHING!!!

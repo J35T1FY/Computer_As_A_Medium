@@ -15,6 +15,13 @@ public class GameManager : MonoBehaviour
 
     private bool isGameOver = false;
     private bool isWarning = false;
+
+
+    // for shift to run/speed boost
+    //public GameObject boostIdle;
+    //public GameObject boostActive;
+    //public GameObject boostInactive;
+
     void Start()
     {
 
@@ -26,6 +33,8 @@ public class GameManager : MonoBehaviour
         GameEnd();
         StartCoroutine(Warning());
     }
+   
+    
     IEnumerator Warning()
     {
         if (playerHealth.health == 50)
@@ -59,4 +68,5 @@ public class GameManager : MonoBehaviour
         switchSceneScript.SwitchScenes();
 
     }
+
 }

@@ -1,3 +1,4 @@
+
 using UnityEngine;
 using UnityEngine.InputSystem;
 using System.Collections;
@@ -17,7 +18,6 @@ public class PlayerMovement : MonoBehaviour
     public Sprite princeLeft;
 
     public GameObject weapons;
-    //bool heldShift = Input.GetKey(KeyCode.LeftShift);
 
     Quaternion rotato;
 
@@ -27,53 +27,17 @@ public class PlayerMovement : MonoBehaviour
 
     void Update()
     {
+        if (isKnockedBack)
+            return;
+
         if (Keyboard.current.shiftKey.isPressed)
         {
-            cooldown -= Time.deltaTime;
-            //inactive icon is active
-        }
-        else if (cooldown <= 0 && runTimer <= 0)
-        {
-            runTimer = 10f;
-            boostIdle.SetActive(true);
-            boostInactive.SetActive(false);
-        }
-
-        if (running)
-        {
             Run();
-            runTimer -= Time.deltaTime;
-            boostInactive.SetActive(false);
-            boostIdle.SetActive(false);
-            boostActive.SetActive(true);
-
-            if(runTimer <= 0)
-            {
-                cooldown = 8f;
-                boostInactive.SetActive(true);
-                boostActive.SetActive(false);
-                running = false;
-            }
-            
-
         }
         else
         {
             Movement();
-
-            if (runTimer > 0f)
-            {
-                boostIdle.SetActive(true);
-            }
-            else if (runTimer <= 0f && cooldown > 0)
-            {
-                boostIdle.SetActive(false);
-                boostInactive.SetActive(true);
-            }
-
         }
-
-        
     }
 
     public void Knockback(Vector2 direction, float force)
@@ -151,78 +115,52 @@ public class PlayerMovement : MonoBehaviour
         rb.linearVelocity = new Vector2(speedX, speedY);
     }
 
-    public void Run()
+    void Run()
     {
-
-        // all movement will have their individual sprites!
-
-        // Horizontal Movement 
         if (Keyboard.current.aKey.isPressed)
         {
-            speedX = -moveSpeed; // left + left-facing sprite
-
-            //player character
+            speedX = -moveSpeed;
             spriteRenderer.sprite = princeLeft;
 
-            //weapon
             rotato = Quaternion.Euler(0, 0, 0);
-
             weapons.transform.rotation = rotato;
             weapons.transform.localScale = new Vector3(-1, 1, 1);
             weapons.transform.localPosition = new Vector3(1.55999994f, -0.0199999996f, 0f);
-
         }
         else if (Keyboard.current.dKey.isPressed)
         {
-            speedX = moveSpeed; // right + right-facing sprite
-
-            //player character
+            speedX = moveSpeed;
             spriteRenderer.sprite = princeRight;
 
-            //weapon
             rotato = Quaternion.Euler(0, 0, 0);
-
             weapons.transform.rotation = rotato;
             weapons.transform.localScale = new Vector3(1, 1, 1);
             weapons.transform.localPosition = new Vector3(-0.75f, 0.00999999978f, 0f);
-
         }
         else
         {
             speedX = 0;
         }
 
-        // Vertical Movement
         if (Keyboard.current.wKey.isPressed)
         {
-            speedY = moveSpeed; // up + back sprite
-
-            //player character 
+            speedY = moveSpeed;
             spriteRenderer.sprite = princeBack;
 
-            //weapon
-            rotato = Quaternion.Euler(0f, 0f, 90f); //because transforming the rotation doesn't work the same as scale/position
-
+            rotato = Quaternion.Euler(0f, 0f, 90f);
             weapons.transform.localScale = new Vector3(1, 1, 1);
             weapons.transform.rotation = rotato;
             weapons.transform.localPosition = new Vector3(-2.9000001f, 3.45000005f, 0f);
-
-
         }
         else if (Keyboard.current.sKey.isPressed)
         {
-            speedY = -moveSpeed; // down + front sprite
-
-            //player character
+            speedY = -moveSpeed;
             spriteRenderer.sprite = princeFront;
 
-            //weapon
             rotato = Quaternion.Euler(0f, 0f, -90f);
-
             weapons.transform.localScale = new Vector3(1, 1, 1);
             weapons.transform.rotation = rotato;
             weapons.transform.localPosition = new Vector3(-0.649999976f, 0.5f, 0f);
-
         }
         else
         {
@@ -231,5 +169,4 @@ public class PlayerMovement : MonoBehaviour
 
         rb.linearVelocity = new Vector2(speedX * 2, speedY * 2);
     }
-
 }

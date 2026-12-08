@@ -7,6 +7,8 @@ TagManager:
   - Sword
   - Bullet
   - HealthPack
+  - Trap
+  - Feet
   layers:
   - Default
   - TransparentFX

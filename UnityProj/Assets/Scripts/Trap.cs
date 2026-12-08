@@ -14,19 +14,20 @@ public class Trap : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D other)
     {
-        if (other.CompareTag("Player") && !playerTrapped)
+        if (other.CompareTag("Feet") && !playerTrapped)
         {
             playerTrapped = true;
+
+            // Find the actual player (parent of Feet collider)
+            GameObject player = other.transform.root.gameObject;
 
             // Damage player
             playerHealth.health -= 10;
 
             // Start falling effect
-            StartCoroutine(FallIntoHole(other.gameObject));
+            StartCoroutine(FallIntoHole(player));
         }
     }
-
-
 
     IEnumerator FallIntoHole(GameObject player)
     {
@@ -101,5 +102,4 @@ public class Trap : MonoBehaviour
 
         playerTrapped = false;
     }
-
 }

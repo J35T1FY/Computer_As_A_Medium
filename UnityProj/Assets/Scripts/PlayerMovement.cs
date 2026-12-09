@@ -30,67 +30,65 @@ public class PlayerMovement : MonoBehaviour
 
     //for sprinting
 
-    public float cooldown = 0f;
-    public float runTimer = 10f;
+    // Sprint settings
+    public float sprintDuration = 5f;
+    public float cooldownDuration = 5f;
+    public float sprintMultiplier = 2f;
+
+    private float sprintTimer = 0f;
+    private float cooldownTimer = 0f;
+
+    private bool isSprinting = false;
 
     public GameObject boostIdle;
     public GameObject boostActive;
     public GameObject boostInactive;
 
+
     void Update()
     {
-        bool running = Keyboard.current.shiftKey.isPressed;
+        // Activate sprint when Shift is pressed
+        if (Keyboard.current != null &&
+            Keyboard.current.leftShiftKey.wasPressedThisFrame &&
+            cooldownTimer <= 0f &&
+            !isSprinting)
+        {
+            isSprinting = true;
+            sprintTimer = sprintDuration;
+        }
+
+        // Sprint timer
+        if (isSprinting)
+        {
+            sprintTimer -= Time.deltaTime;
+
+            if (sprintTimer <= 0f)
+            {
+                sprintTimer = 0f;
+                isSprinting = false;
+                cooldownTimer = cooldownDuration;
+            }
+        }
+        // Cooldown timer
+        if (cooldownTimer > 0f)
+        {
+            cooldownTimer -= Time.deltaTime;
+            cooldownTimer = Mathf.Max(0f, cooldownTimer);
+        }
+
+
+        // Update icons
+        boostIdle.SetActive(!isSprinting && cooldownTimer <= 0f);
+        boostActive.SetActive(isSprinting);
+        boostInactive.SetActive(!isSprinting && cooldownTimer > 0f);
 
         if (isKnockedBack)
             return;
 
-        if (cooldown > 0)
-        {
-            cooldown -= Time.deltaTime;
-            //inactive icon is active
-        }
-        else if (cooldown <= 0 && runTimer <= 0)
-        {
-            runTimer = 10f;
-            boostIdle.SetActive(true);
-            boostInactive.SetActive(false);
-        }
-
-        if (running)
-        {
-            Run();
-            runTimer -= Time.deltaTime;
-            boostInactive.SetActive(false);
-            boostIdle.SetActive(false);
-            boostActive.SetActive(true);
-
-            if (runTimer <= 0)
-            {
-                cooldown = 8f;
-                boostInactive.SetActive(true);
-                boostActive.SetActive(false);
-                running = false;
-            }
-
-
-        }
-        else
-        {
-            Movement();
-
-            if (runTimer > 0f)
-            {
-                boostIdle.SetActive(true);
-                //i dont think this the block below works :(
-            }
-            else if (runTimer <= 0f && cooldown > 0)
-            {
-                boostIdle.SetActive(false);
-                boostInactive.SetActive(true);
-            }
-
-        }
+        // Normal movement or sprint movement
+        Movement();
     }
+
 
     public void Knockback(Vector2 direction, float force)
     {
@@ -114,9 +112,13 @@ public class PlayerMovement : MonoBehaviour
 
     void Movement()
     {
+        float currentSpeed = isSprinting
+    ? moveSpeed * sprintMultiplier
+    : moveSpeed;
+
         if (Keyboard.current.aKey.isPressed)
         {
-            speedX = -moveSpeed;
+            speedX = -currentSpeed;
             spriteRenderer.sprite = princeLeft;
 
             rotato = Quaternion.Euler(0, 0, 0);
@@ -126,7 +128,7 @@ public class PlayerMovement : MonoBehaviour
         }
         else if (Keyboard.current.dKey.isPressed)
         {
-            speedX = moveSpeed;
+            speedX = currentSpeed;
             spriteRenderer.sprite = princeRight;
 
             rotato = Quaternion.Euler(0, 0, 0);
@@ -141,7 +143,7 @@ public class PlayerMovement : MonoBehaviour
 
         if (Keyboard.current.wKey.isPressed)
         {
-            speedY = moveSpeed;
+            speedY = currentSpeed;
             spriteRenderer.sprite = princeBack;
 
             rotato = Quaternion.Euler(0f, 0f, 90f);
@@ -151,7 +153,7 @@ public class PlayerMovement : MonoBehaviour
         }
         else if (Keyboard.current.sKey.isPressed)
         {
-            speedY = -moveSpeed;
+            speedY = -currentSpeed;
             spriteRenderer.sprite = princeFront;
 
             rotato = Quaternion.Euler(0f, 0f, -90f);
@@ -167,87 +169,7 @@ public class PlayerMovement : MonoBehaviour
         rb.linearVelocity = new Vector2(speedX, speedY);
     }
 
-    public void Run()
-    {
-
-        // all movement will have their individual sprites!
-
-        if (cooldown <= 0f)
-        {
-            // Horizontal Movement 
-            if (Keyboard.current.aKey.isPressed)
-            {
-                speedX = -moveSpeed; // left + left-facing sprite
-
-                //player character
-                spriteRenderer.sprite = princeLeft;
-
-                //weapon
-                rotato = Quaternion.Euler(0, 0, 0);
-
-                weapons.transform.rotation = rotato;
-                weapons.transform.localScale = new Vector3(-1, 1, 1);
-                weapons.transform.localPosition = new Vector3(1.55999994f, -0.0199999996f, 0f);
-
-            }
-            else if (Keyboard.current.dKey.isPressed)
-            {
-                speedX = moveSpeed; // right + right-facing sprite
-
-                //player character
-                spriteRenderer.sprite = princeRight;
-
-                //weapon
-                rotato = Quaternion.Euler(0, 0, 0);
-
-                weapons.transform.rotation = rotato;
-                weapons.transform.localScale = new Vector3(1, 1, 1);
-                weapons.transform.localPosition = new Vector3(-0.75f, 0.00999999978f, 0f);
-
-            }
-            else
-            {
-                speedX = 0;
-            }
-
-            // Vertical Movement
-            if (Keyboard.current.wKey.isPressed)
-            {
-                speedY = moveSpeed; // up + back sprite
-
-                //player character 
-                spriteRenderer.sprite = princeBack;
-
-                //weapon
-                rotato = Quaternion.Euler(0f, 0f, 90f); //because transforming the rotation doesn't work the same as scale/position
-
-                weapons.transform.localScale = new Vector3(1, 1, 1);
-                weapons.transform.rotation = rotato;
-                weapons.transform.localPosition = new Vector3(-2.9000001f, 3.45000005f, 0f);
-
-
-            }
-            else if (Keyboard.current.sKey.isPressed)
-            {
-                speedY = -moveSpeed; // down + front sprite
-
-                //player character
-                spriteRenderer.sprite = princeFront;
-
-                //weapon
-                rotato = Quaternion.Euler(0f, 0f, -90f);
-
-                weapons.transform.localScale = new Vector3(1, 1, 1);
-                weapons.transform.rotation = rotato;
-                weapons.transform.localPosition = new Vector3(-0.649999976f, 0.5f, 0f);
-
-            }
-            else
-            {
-                speedY = 0;
-            }
-
-            rb.linearVelocity = new Vector2(speedX * 2, speedY * 2);
-        }
-    }
+    
+        
+    
 }

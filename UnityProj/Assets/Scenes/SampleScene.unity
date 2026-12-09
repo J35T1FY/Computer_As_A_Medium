@@ -76309,6 +76309,11 @@ MonoBehaviour:
   princeLeft: {fileID: 6010348308272946616, guid: b392044a04b61374698984d7e69d08f3, type: 3}
   weapons: {fileID: 1348129636}
   knockbackDuration: 0.25
+  cooldown: 0
+  runTimer: 10
+  boostIdle: {fileID: 2083271842}
+  boostActive: {fileID: 1730400867}
+  boostInactive: {fileID: 206656399}
 --- !u!114 &1678682346
 MonoBehaviour:
   m_ObjectHideFlags: 0

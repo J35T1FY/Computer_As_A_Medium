@@ -5,6 +5,7 @@ using System.Collections;
 public class Dialogue1 : MonoBehaviour
 {
     public TextMeshProUGUI dialogueText;
+    public GameObject bubble;
 
     public string[] dialogues =
     {
@@ -36,7 +37,8 @@ public class Dialogue1 : MonoBehaviour
     }
     IEnumerator ShowDialogue()
     {
-        
+
+        bubble.SetActive(true);
         for (int i = 0; i < dialogues.Length; i++)
         {
             dialogueText.text = dialogues[i];
@@ -54,6 +56,7 @@ public class Dialogue1 : MonoBehaviour
 
             yield return new WaitForSeconds(3f);
         }
+        bubble.SetActive(false);
 
         dialogueText.text = "";
     }

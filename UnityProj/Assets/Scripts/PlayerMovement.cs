@@ -156,7 +156,7 @@ public class PlayerMovement : MonoBehaviour
             weapons.transform.rotation = rotato;
             weapons.transform.localPosition = new Vector3(-2.9000001f, -1.45000005f, 0f);
 
-            weaponRenderer.sortingOrder = 1;
+            weaponRenderer.sortingOrder = 0;
         }
         else if (Keyboard.current.sKey.isPressed)
         {

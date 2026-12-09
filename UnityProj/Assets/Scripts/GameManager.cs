@@ -4,6 +4,7 @@ using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
+using UnityEngine.SceneManagement;
 public class GameManager : MonoBehaviour
 {
     public PlayerHealth playerHealth;
@@ -69,7 +70,9 @@ public class GameManager : MonoBehaviour
     IEnumerator BeforeEnd()
     {
         playerHealth.healthText.text = "Health: 0";
-        player.SetActive(false);
+
+        player.GetComponent<Rigidbody2D>().constraints = RigidbodyConstraints2D.FreezeAll;
+
         tryHarderUI.SetActive(true);
 
         yield return new WaitForSeconds(3f);
@@ -112,5 +115,20 @@ public class GameManager : MonoBehaviour
         yield return null;
 
         Time.timeScale = 0f;
+    }
+    // Restart Game
+    public void RestartGame()
+    {
+        Time.timeScale = 1f;
+
+        SceneManager.LoadScene(
+            SceneManager.GetActiveScene().buildIndex
+        );
+    }
+
+    // Quit Game
+    public void QuitGame()
+    {
+        Application.Quit();
     }
 }

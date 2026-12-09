@@ -21,6 +21,7 @@ public class PlayerMovement : MonoBehaviour
     public Sprite princeLeft;
 
     public GameObject weapons;
+    private SpriteRenderer weaponRenderer;
 
     Quaternion rotato;
 
@@ -44,6 +45,10 @@ public class PlayerMovement : MonoBehaviour
     public GameObject boostActive;
     public GameObject boostInactive;
 
+    void Start()
+    {
+        weaponRenderer = weapons.GetComponentInChildren<SpriteRenderer>();
+    }
 
     void Update()
     {
@@ -149,7 +154,9 @@ public class PlayerMovement : MonoBehaviour
             rotato = Quaternion.Euler(0f, 0f, 90f);
             weapons.transform.localScale = new Vector3(1, 1, 1);
             weapons.transform.rotation = rotato;
-            weapons.transform.localPosition = new Vector3(-2.9000001f, 3.45000005f, 0f);
+            weapons.transform.localPosition = new Vector3(-2.9000001f, -1.45000005f, 0f);
+
+            weaponRenderer.sortingOrder = 1;
         }
         else if (Keyboard.current.sKey.isPressed)
         {
@@ -160,6 +167,8 @@ public class PlayerMovement : MonoBehaviour
             weapons.transform.localScale = new Vector3(1, 1, 1);
             weapons.transform.rotation = rotato;
             weapons.transform.localPosition = new Vector3(-0.649999976f, 0.5f, 0f);
+
+            weaponRenderer.sortingOrder = 2;
         }
         else
         {

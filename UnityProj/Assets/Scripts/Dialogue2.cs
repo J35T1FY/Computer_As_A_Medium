@@ -9,8 +9,7 @@ public class Dialogue2 : MonoBehaviour
 
     public string[] dialogues =
     {
-        "I witnessed some random run",
-        "into those random spikes!",
+        "I witnessed some random run into that hole over there",
         "Repeatedly, for God's sake!",
         "Surely, you won't do the same, right?"
     };

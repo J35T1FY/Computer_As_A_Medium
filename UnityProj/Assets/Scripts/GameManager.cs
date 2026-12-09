@@ -1,13 +1,14 @@
+
 using System.Collections;
 using Unity.VisualScripting;
 using UnityEngine;
-
+using UnityEngine.UI;
+using TMPro;
 public class GameManager : MonoBehaviour
 {
     public PlayerHealth playerHealth;
     public GameObject player;
     public GameObject gameOverUI;
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
     public GameObject tryHarderUI;
     public GameObject stopThatUI;
 
@@ -16,35 +17,43 @@ public class GameManager : MonoBehaviour
     private bool isGameOver = false;
     private bool isWarning = false;
 
+    // Cotton Candy Collection
+    public int totalCottonCandy = 10;
+    private int collectedCottonCandy = 0;
 
-    // for shift to run/speed boost
-    //public GameObject boostIdle;
-    //public GameObject boostActive;
-    //public GameObject boostInactive;
+    public TMP_Text cottonCandyTracker;
+    public GameObject gameCompleteUI;
+
+    private bool isGameComplete = false;
 
     void Start()
     {
-
+        gameCompleteUI.SetActive(false);
+        UpdateCottonCandyTracker();
     }
 
-    // Update is called once per frame
     void Update()
     {
         GameEnd();
-        StartCoroutine(Warning());
+
+        if (!isWarning)
+                
+        {
+            StartCoroutine(Warning());
+        }
     }
-   
-    
+
     IEnumerator Warning()
     {
-        if (playerHealth.health == 50)
+        if (playerHealth.health == 50 && !isWarning)
         {
             isWarning = true;
             stopThatUI.SetActive(true);
+
             yield return new WaitForSeconds(3f);
+
             stopThatUI.SetActive(false);
             isWarning = false;
-
         }
     }
 
@@ -62,11 +71,46 @@ public class GameManager : MonoBehaviour
         playerHealth.healthText.text = "Health: 0";
         player.SetActive(false);
         tryHarderUI.SetActive(true);
+
         yield return new WaitForSeconds(3f);
+
         tryHarderUI.SetActive(false);
         gameOverUI.SetActive(true);
         switchSceneScript.SwitchScenes();
-
     }
 
+    // Cotton Candy Collection System
+    public void CollectCottonCandy()
+    {
+        if (isGameComplete || isGameOver)
+            return;
+
+        collectedCottonCandy++;
+
+        UpdateCottonCandyTracker();
+
+        if (collectedCottonCandy >= totalCottonCandy)
+        {
+            StartCoroutine(GameComplete());
+        }
+    }
+
+    void UpdateCottonCandyTracker()
+    {
+        cottonCandyTracker.text =
+            "Cotton Candy: " + collectedCottonCandy +
+            "/" + totalCottonCandy;
+    }
+
+    IEnumerator GameComplete()
+    {
+        isGameComplete = true;
+
+           
+        gameCompleteUI.SetActive(true);
+
+        yield return null;
+
+        Time.timeScale = 0f;
+    }
 }
